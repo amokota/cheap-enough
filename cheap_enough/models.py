@@ -16,7 +16,7 @@ def _post(url, body, key=None):
 
 
 def ask_ollama(name, prompt, limit):
-    r = _post(os.environ.get("OLLAMA_URL", "http://localhost:11434") + "/api/chat", dict(
+    r = _post(os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434") + "/api/chat", dict(
         model=name, stream=False, think=False, keep_alive="10m", messages=[dict(role="user", content=prompt)],
         options=dict(temperature=0, seed=1, num_predict=limit, num_ctx=4096)))
     return r["message"]["content"], r.get("prompt_eval_count", 0), r.get("eval_count", 0)
