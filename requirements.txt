@@ -1,0 +1,5 @@
+numpy
+pandas
+pytest
+# only to test a Claude model:
+# anthropic
